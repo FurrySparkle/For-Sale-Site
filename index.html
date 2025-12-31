@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e8f5e9;
+            --button-color: #1565c0;
+            --button-hover: #0d47a1;
+            --text-dark: #1a1a2e;
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #c8e6c9 50%, #a5d6a7 100%);
+            background-attachment: fixed;
+            padding: 2rem;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.25rem 3rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-light);
+            background: var(--button-color);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(21, 101, 192, 0.4);
+        }
+
+        .cta-button:hover {
+            background: var(--button-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(21, 101, 192, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="site-title">Loading...</h1>
+        <a href="https://example.com" class="cta-button" id="main-button">Learn More</a>
+    </div>
+
+    <script>
+        // Set the title to the current domain
+        document.getElementById('site-title').textContent = window.location.hostname || 'For Sale';
+        document.title = window.location.hostname || 'For Sale';
+
+        // Configuration - Change these values as needed
+        const BUTTON_LINK = 'https://tally.so/r/dWaNXD';  // <-- Enter your link here
+        const BUTTON_TEXT = 'Submit your offer';           // <-- Enter your button text here
+
+        // Apply configuration
+        const button = document.getElementById('main-button');
+        button.href = BUTTON_LINK;
+        button.textContent = BUTTON_TEXT;
+    </script>
+</body>
+</html>
+
